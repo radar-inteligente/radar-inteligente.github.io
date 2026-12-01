@@ -16,49 +16,52 @@ body{display:flex;justify-content:center;font-family:system-ui,-apple-system,Seg
 .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .abs{position:absolute}
 /* ---------- presente ---------- */
-.lid,.light{left:8.594%;top:.26%;width:21.875%;height:7.42%;
-clip-path:polygon(0% 73.7%,10.7% 40.4%,25.4% 9.6%,47.8% 21.1%,56.7% 7%,72.3% 0%,83.5% 22.8%,99.1% 42.1%,99.1% 57.9%,62.5% 100%,41.1% 91.2%,9.8% 80.7%)}
-.lid{background:url(arte.webp) 11% .2813%/457.14% auto no-repeat;transform-origin:30% 90%;will-change:transform,opacity;pointer-events:none}
-.light{opacity:0;background:radial-gradient(ellipse at 50% 75%,#fffbd0 0%,#ffe45c 28%,#ffa31a 58%,#a81800 100%);pointer-events:none;transition:opacity .25s}
+.gift{position:absolute;left:8.594%;top:.26%;width:21.875%;height:13.67%;transform-origin:50% 100%;will-change:transform;pointer-events:none;animation:wiggle 2.6s ease-in-out infinite}
+.box,.light,.lid{position:absolute;left:0;width:100%}
+.box{top:0;height:100%;background:url(arte.webp) 11% .3017%/457.14% auto no-repeat;
+clip-path:polygon(0% 40%,10.7% 21.9%,25.4% 5.2%,47.8% 11.4%,56.7% 3.8%,72.3% 0%,83.5% 12.4%,99.1% 22.9%,99.1% 45.7%,87.9% 91%,59.8% 99%,10.7% 82.9%,3.1% 55.2%)}
+.lid,.light{top:0;height:54.29%;clip-path:polygon(0% 73.7%,10.7% 40.4%,25.4% 9.6%,47.8% 21.1%,56.7% 7%,72.3% 0%,83.5% 22.8%,99.1% 42.1%,99.1% 57.9%,62.5% 100%,41.1% 91.2%,9.8% 80.7%)}
+.lid{background:url(arte.webp) 11% .2813%/457.14% auto no-repeat;transform-origin:30% 90%;will-change:transform,opacity}
+.light{opacity:0;background:radial-gradient(ellipse at 50% 75%,#fffbd0 0%,#ffe45c 28%,#ffa31a 58%,#a81800 100%);transition:opacity .25s}
 .open .light{opacity:1;animation:pulseLight .9s ease-in-out infinite alternate}
 @keyframes pulseLight{from{filter:brightness(1)}to{filter:brightness(1.25)}}
 .open .lid{animation:lidOpen .75s cubic-bezier(.2,.9,.3,1.2) forwards}
-.shake .lid{animation:shake .5s ease-in-out}
-@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-4deg) translateY(-1%)}40%{transform:rotate(4deg) translateY(-1%)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
-@keyframes lidOpen{0%{transform:none}100%{transform:translate(-18%,-95%) rotate(-24deg);opacity:.0}}
-.gifthit{left:6%;top:0;width:28%;height:14%;background:none;border:0;cursor:pointer;border-radius:12px}
-.glow{left:-4%;top:-6%;width:44%;height:22%;border-radius:50%;pointer-events:none;opacity:0;
-background:radial-gradient(circle,rgba(255,230,120,.75),rgba(255,170,0,.0) 65%);transition:opacity .3s}
-.open .glow{opacity:1}
+.open .gift{animation:none}
+@keyframes wiggle{0%,55%,100%{transform:none}
+62%{transform:rotate(-8deg) scale(1.08)}70%{transform:rotate(7deg) scale(1.1)}
+78%{transform:rotate(-5deg) scale(1.07)}86%{transform:rotate(3deg) scale(1.05)}93%{transform:rotate(-1.5deg) scale(1.02)}}
+@keyframes lidOpen{0%{transform:none}100%{transform:translate(-18%,-170%) rotate(-24deg);opacity:0}}
+.gifthit{position:absolute;left:6%;top:0;width:28%;height:14%;background:none;border:0;cursor:pointer;border-radius:12px}
+.glow{position:absolute;left:-4%;top:-6%;width:44%;height:22%;border-radius:50%;pointer-events:none;opacity:.55;
+background:radial-gradient(circle,rgba(255,200,40,.55),rgba(255,170,0,0) 65%);animation:glowp 1.3s ease-in-out infinite alternate}
+@keyframes glowp{from{transform:scale(.9);opacity:.35}to{transform:scale(1.15);opacity:.8}}
+.open .glow{opacity:1;animation:none}
 canvas#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-/* ---------- cartões ---------- */
-.card{position:absolute;left:2.1%;width:95.6%;display:block;border-radius:2.9cqw;overflow:hidden;cursor:pointer;text-decoration:none;outline:none;transition:transform .15s ease,filter .2s}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);opacity:0;pointer-events:none}
+/* ---------- cartões (área de toque) ---------- */
+.card{position:absolute;left:2.1%;width:95.6%;display:block;border-radius:3.4cqw;overflow:hidden;cursor:pointer;text-decoration:none;outline:none}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.35) 50%,transparent 62%);transform:translateX(-120%);opacity:0;pointer-events:none}
 .card.sweep::before{opacity:1;animation:sweep 1.1s ease-out}
 @keyframes sweep{to{transform:translateX(120%)}}
-.card:hover,.card:focus-visible{filter:brightness(1.07) saturate(1.08)}
-.card:active,.card.press{transform:scale(.975);filter:brightness(.95)}
 .card:focus-visible{box-shadow:0 0 0 .8cqw #ffd60a}
-/* botão verde */
-.btn{position:absolute;right:1.4%;width:29.7%;border-radius:2.4cqw;pointer-events:none;
-box-shadow:0 0 0 0 rgba(48,255,110,.0);animation:btnPulse 2.2s ease-in-out infinite}
-.card:nth-of-type(odd) .btn{animation-delay:.4s}
-@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(60,255,120,.55),inset 0 0 0 rgba(255,255,255,0)}60%{box-shadow:0 0 0 1.6cqw rgba(60,255,120,0),inset 0 0 2cqw rgba(255,255,255,.25)}}
-.card:hover .btn{background:rgba(255,255,255,.12)}
-.hand{position:absolute;right:1.5%;font-size:5.2cqw;pointer-events:none;animation:tap 1.4s ease-in-out infinite;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.6))}
-@keyframes tap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2cqw,-1.4cqw) scale(.9)}}
+/* botões verdes animados */
+.btn{position:absolute;left:63.48%;width:33.2%;height:6.77%;border-radius:5.1cqw;pointer-events:none;overflow:hidden;
+background-image:url(arte.webp);background-repeat:no-repeat;background-size:301.18% auto;background-position:95.03% 0;
+animation:breathe 1.5s ease-in-out infinite,ring 1.5s ease-out infinite;will-change:transform,box-shadow}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes ring{0%{box-shadow:0 0 1.2cqw rgba(60,255,120,.8),0 0 0 0 rgba(70,255,130,.8)}100%{box-shadow:0 0 1.2cqw rgba(60,255,120,.8),0 0 0 3.2cqw rgba(70,255,130,0)}}
+@keyframes shine{0%,35%{left:-50%}75%,100%{left:130%}}
+.btn.press{animation:none;transform:scale(.93);filter:brightness(.9)}
 .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
-.load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:4.4cqw;display:none;align-items:center;justify-content:center;gap:2cqw;text-align:center}
+.load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.75);color:#fff;font-weight:800;font-size:4.4cqw;display:none;align-items:center;justify-content:center;gap:2cqw;text-align:center}
 .card.go .load{display:flex}
 .spin{width:5cqw;height:5cqw;border-radius:50%;border:.8cqw solid rgba(255,255,255,.3);border-top-color:#3cff78;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 /* entrada */
-.card{opacity:0;transform:translateY(6%);animation:cin .55s cubic-bezier(.2,.9,.3,1) forwards}
-@keyframes cin{to{opacity:1;transform:none}}
 .hint{position:absolute;left:0;right:0;bottom:.5%;text-align:center;color:#cfd;font-size:3cqw;opacity:.0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}.btn,.hand{animation:none}.card.sweep::before{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.btn,.btn::after,.gift,.glow{animation:none}.card.sweep::before{animation:none;opacity:0}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -70,27 +73,19 @@ fbq('track','PageView');
 <body>
 <main class="stage" id="stage">
   <img class="art" src="arte.webp" width="1024" height="1536" alt="Sorteio todo sábado! Escolha seu grupo de ofertas no WhatsApp: Casa, Ferramentas, Pets, Bebês ou Fitness. Radar Inteligente.">
-  <div class="abs glow"></div>
-  <div class="abs light"></div>
-  <div class="abs lid"></div>
-  <button class="abs gifthit" id="gift" type="button" aria-label="Abrir presente"></button>
-
-  <!-- Casa (grupo 3) -->
-  <a class="card" data-cat="3" href="#" style="top:37.9%;height:10.4%;animation-delay:.15s" aria-label="Entrar no grupo Casa, Móveis e Decoração">
-    <span class="btn" style="top:21.9%;height:58.1%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
-  <!-- Ferramentas (grupo 1) -->
-  <a class="card" data-cat="1" href="#" style="top:49%;height:10.3%;animation-delay:.3s" aria-label="Entrar no grupo Ferramentas e Construção">
-    <span class="btn" style="top:22%;height:58%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
-  <!-- Pets (grupo 5) -->
-  <a class="card" data-cat="5" href="#" style="top:59.9%;height:8.9%;animation-delay:.45s" aria-label="Entrar no grupo Pet">
-    <span class="btn" style="top:20%;height:62%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
-  <!-- Bebês (grupo 4) -->
-  <a class="card" data-cat="4" href="#" style="top:69.5%;height:10%;animation-delay:.6s" aria-label="Entrar no grupo Bebês e Crianças">
-    <span class="btn" style="top:18%;height:62%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
-  <!-- Fitness (grupo 2) -->
-  <a class="card" data-cat="2" href="#" style="top:80.2%;height:10.7%;animation-delay:.75s" aria-label="Entrar no grupo Fitness e Saúde">
-    <span class="btn" style="top:20.5%;height:59%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
-
+  <div class="glow"></div>
+  <div class="gift" id="giftw"><div class="box"></div><div class="light"></div><div class="lid"></div></div>
+  <button class="gifthit" id="gift" type="button" aria-label="Abrir presente"></button>
+  <i class="btn" data-cat="3" style="top:39.06%;background-position:95.03% 41.9%"></i>
+  <a class="card" data-cat="3" href="#" style="top:37.24%;height:10.29%" aria-label="Entrar no grupo Casa, Móveis e Decoração"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <i class="btn" data-cat="1" style="top:50.0%;background-position:95.03% 53.63%"></i>
+  <a class="card" data-cat="1" href="#" style="top:48.31%;height:10.16%" aria-label="Entrar no grupo Ferramentas e Construção"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <i class="btn" data-cat="5" style="top:60.81%;background-position:95.03% 65.22%"></i>
+  <a class="card" data-cat="5" href="#" style="top:59.24%;height:9.64%" aria-label="Entrar no grupo Pet"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <i class="btn" data-cat="4" style="top:71.35%;background-position:95.03% 76.54%"></i>
+  <a class="card" data-cat="4" href="#" style="top:69.66%;height:10.29%" aria-label="Entrar no grupo Bebês e Crianças"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <i class="btn" data-cat="2" style="top:82.42%;background-position:95.03% 88.41%"></i>
+  <a class="card" data-cat="2" href="#" style="top:80.73%;height:10.42%" aria-label="Entrar no grupo Fitness e Saúde"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
   <canvas id="cf"></canvas>
 </main>
 <script>
@@ -138,20 +133,19 @@ function tick(){
 var busy=false;
 function giftOpen(){
   if(busy)return;busy=true;
-  stage.classList.add("shake");
   setTimeout(function(){
-    stage.classList.remove("shake");stage.classList.add("open");
+    stage.classList.add("open");
     var gx=W*.19,gy=H*.055;
     burst(gx,gy,70,110,16);
     setTimeout(function(){burst(gx,gy,50,150,13)},220);
     setTimeout(function(){burst(W*.5,H*.2,40,200,10)},450);
     try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
-  },reduce?0:520);
+  },reduce?0:60);
   setTimeout(function(){stage.classList.remove("open");busy=false},3400);
 }
 document.getElementById("gift").addEventListener("click",giftOpen);
 setTimeout(giftOpen,700);
-setInterval(function(){if(!busy&&!document.hidden)giftOpen()},12000);
+setInterval(function(){if(!busy&&!document.hidden)giftOpen()},9000);
 /* cartões */
 var cards=[].slice.call(document.querySelectorAll(".card"));
 cards.forEach(function(a){a.href=LINKS[a.dataset.cat]});
@@ -160,12 +154,12 @@ setTimeout(sweepAll,1500);setInterval(function(){if(!document.hidden)sweepAll()}
 var going=false;
 cards.forEach(function(a){
   a.addEventListener("pointerdown",function(e){
-    a.classList.add("press");
+    a.classList.add("press");var bt=document.querySelector(".btn[data-cat=\""+a.dataset.cat+"\"]");if(bt)bt.classList.add("press");
     var r=a.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.1,d=document.createElement("i");
     d.className="rip";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";
     a.appendChild(d);setTimeout(function(){d.remove()},650);
   });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(t){a.addEventListener(t,function(){a.classList.remove("press")})});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(t){a.addEventListener(t,function(){a.classList.remove("press");var b2=document.querySelector(".btn[data-cat=\""+a.dataset.cat+"\"]");if(b2)b2.classList.remove("press")})});
   a.addEventListener("click",function(e){
     e.preventDefault();if(going)return;going=true;
     var c=a.dataset.cat,dest=LINKS[c];
