@@ -28,8 +28,8 @@ a{color:inherit;text-decoration:none}
 /* ===== topo ===== */
 .top{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:28px}
 .top small{font-style:italic;font-weight:800;font-size:12px;opacity:.9}
-.top img{height:62px;width:auto;mix-blend-mode:lighten}
-.ft img{mix-blend-mode:lighten}
+.top img,.ft img{width:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%)}
+.top img{height:62px}
 
 .hero{display:grid;grid-template-columns:41% 59%;align-items:end;margin-top:-10px}
 .hero .pic{position:relative;align-self:end;z-index:1}
@@ -49,9 +49,9 @@ a{color:inherit;text-decoration:none}
 .ben svg{display:block;width:24px;height:24px;margin:0 auto 4px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* ===== cards de grupo ===== */
-.g{position:relative;display:flex;align-items:center;min-height:104px;margin:0 0 11px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#0d0d0d,#060906);border:1.5px solid rgba(255,200,30,.85);box-shadow:0 0 14px rgba(255,200,30,.28),inset 0 0 22px rgba(34,210,74,.05);opacity:0;transform:translateY(14px);animation:in .5s ease-out forwards}
+.g{position:relative;display:flex;align-items:center;min-height:104px;margin:0 0 11px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#0d0d0d,#060906);border:1.5px solid rgba(255,200,30,.85);box-shadow:0 0 14px rgba(255,200,30,.28),inset 0 0 22px rgba(34,210,74,.05);animation:in .5s ease-out backwards}
 .g:nth-child(1){animation-delay:.05s}.g:nth-child(2){animation-delay:.13s}.g:nth-child(3){animation-delay:.21s}.g:nth-child(4){animation-delay:.29s}.g:nth-child(5){animation-delay:.37s}
-@keyframes in{to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
 .g:active{transform:scale(.985)}
 .g .ph{position:absolute;left:0;top:0;bottom:0;width:38%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
 .g .tx{position:relative;margin-left:31%;flex:1;padding:10px 6px 10px 10px;border-left:3px solid var(--gold);min-width:0}
@@ -88,7 +88,7 @@ a{color:inherit;text-decoration:none}
 .ft{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-size:11px;font-style:italic;font-weight:700;color:#bbb}
 .ft img{height:44px;width:auto}
 .nota{text-align:center;color:#666;font-size:10px;margin-top:10px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.g{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
