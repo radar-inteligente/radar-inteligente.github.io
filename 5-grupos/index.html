@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>5 Grupos | Radar Inteligente – Escolha seu grupo de ofertas no WhatsApp</title>
+<meta name="description" content="Escolha seu grupo grátis de ofertas no WhatsApp: Casa, Ferramentas, Pets, Bebês ou Fitness.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000">
+<link rel="preload" as="image" href="arte.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;min-height:100%}
+body{display:flex;justify-content:center;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.stage{position:relative;width:100%;max-width:560px;aspect-ratio:1024/1536;container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.abs{position:absolute}
+/* ---------- presente ---------- */
+.lid,.light{left:8.594%;top:.26%;width:21.875%;height:7.42%;
+clip-path:polygon(0% 73.7%,10.7% 40.4%,25.4% 9.6%,47.8% 21.1%,56.7% 7%,72.3% 0%,83.5% 22.8%,99.1% 42.1%,99.1% 57.9%,62.5% 100%,41.1% 91.2%,9.8% 80.7%)}
+.lid{background:url(arte.webp) 11% .2813%/457.14% auto no-repeat;transform-origin:30% 90%;will-change:transform,opacity;pointer-events:none}
+.light{opacity:0;background:radial-gradient(ellipse at 50% 75%,#fffbd0 0%,#ffe45c 28%,#ffa31a 58%,#a81800 100%);pointer-events:none;transition:opacity .25s}
+.open .light{opacity:1;animation:pulseLight .9s ease-in-out infinite alternate}
+@keyframes pulseLight{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+.open .lid{animation:lidOpen .75s cubic-bezier(.2,.9,.3,1.2) forwards}
+.shake .lid{animation:shake .5s ease-in-out}
+@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-4deg) translateY(-1%)}40%{transform:rotate(4deg) translateY(-1%)}60%{transform:rotate(-3deg)}80%{transform:rotate(3deg)}}
+@keyframes lidOpen{0%{transform:none}100%{transform:translate(-18%,-95%) rotate(-24deg);opacity:.0}}
+.gifthit{left:6%;top:0;width:28%;height:14%;background:none;border:0;cursor:pointer;border-radius:12px}
+.glow{left:-4%;top:-6%;width:44%;height:22%;border-radius:50%;pointer-events:none;opacity:0;
+background:radial-gradient(circle,rgba(255,230,120,.75),rgba(255,170,0,.0) 65%);transition:opacity .3s}
+.open .glow{opacity:1}
+canvas#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* ---------- cartões ---------- */
+.card{position:absolute;left:2.1%;width:95.6%;display:block;border-radius:2.9cqw;overflow:hidden;cursor:pointer;text-decoration:none;outline:none;transition:transform .15s ease,filter .2s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);opacity:0;pointer-events:none}
+.card.sweep::before{opacity:1;animation:sweep 1.1s ease-out}
+@keyframes sweep{to{transform:translateX(120%)}}
+.card:hover,.card:focus-visible{filter:brightness(1.07) saturate(1.08)}
+.card:active,.card.press{transform:scale(.975);filter:brightness(.95)}
+.card:focus-visible{box-shadow:0 0 0 .8cqw #ffd60a}
+/* botão verde */
+.btn{position:absolute;right:1.4%;width:29.7%;border-radius:2.4cqw;pointer-events:none;
+box-shadow:0 0 0 0 rgba(48,255,110,.0);animation:btnPulse 2.2s ease-in-out infinite}
+.card:nth-of-type(odd) .btn{animation-delay:.4s}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(60,255,120,.55),inset 0 0 0 rgba(255,255,255,0)}60%{box-shadow:0 0 0 1.6cqw rgba(60,255,120,0),inset 0 0 2cqw rgba(255,255,255,.25)}}
+.card:hover .btn{background:rgba(255,255,255,.12)}
+.hand{position:absolute;right:1.5%;font-size:5.2cqw;pointer-events:none;animation:tap 1.4s ease-in-out infinite;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.6))}
+@keyframes tap{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-2cqw,-1.4cqw) scale(.9)}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:4.4cqw;display:none;align-items:center;justify-content:center;gap:2cqw;text-align:center}
+.card.go .load{display:flex}
+.spin{width:5cqw;height:5cqw;border-radius:50%;border:.8cqw solid rgba(255,255,255,.3);border-top-color:#3cff78;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* entrada */
+.card{opacity:0;transform:translateY(6%);animation:cin .55s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes cin{to{opacity:1;transform:none}}
+.hint{position:absolute;left:0;right:0;bottom:.5%;text-align:center;color:#cfd;font-size:3cqw;opacity:.0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.card{animation:none;opacity:1;transform:none}.btn,.hand{animation:none}.card.sweep::before{animation:none;opacity:0}}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1075209005573717');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1075209005573717&ev=PageView&noscript=1" alt=""/></noscript>
+</head>
+<body>
+<main class="stage" id="stage">
+  <img class="art" src="arte.webp" width="1024" height="1536" alt="Sorteio todo sábado! Escolha seu grupo de ofertas no WhatsApp: Casa, Ferramentas, Pets, Bebês ou Fitness. Radar Inteligente.">
+  <div class="abs glow"></div>
+  <div class="abs light"></div>
+  <div class="abs lid"></div>
+  <button class="abs gifthit" id="gift" type="button" aria-label="Abrir presente"></button>
+
+  <!-- Casa (grupo 3) -->
+  <a class="card" data-cat="3" href="#" style="top:37.9%;height:10.4%;animation-delay:.15s" aria-label="Entrar no grupo Casa, Móveis e Decoração">
+    <span class="btn" style="top:21.9%;height:58.1%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <!-- Ferramentas (grupo 1) -->
+  <a class="card" data-cat="1" href="#" style="top:49%;height:10.3%;animation-delay:.3s" aria-label="Entrar no grupo Ferramentas e Construção">
+    <span class="btn" style="top:22%;height:58%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <!-- Pets (grupo 5) -->
+  <a class="card" data-cat="5" href="#" style="top:59.9%;height:8.9%;animation-delay:.45s" aria-label="Entrar no grupo Pet">
+    <span class="btn" style="top:20%;height:62%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <!-- Bebês (grupo 4) -->
+  <a class="card" data-cat="4" href="#" style="top:69.5%;height:10%;animation-delay:.6s" aria-label="Entrar no grupo Bebês e Crianças">
+    <span class="btn" style="top:18%;height:62%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <!-- Fitness (grupo 2) -->
+  <a class="card" data-cat="2" href="#" style="top:80.2%;height:10.7%;animation-delay:.75s" aria-label="Entrar no grupo Fitness e Saúde">
+    <span class="btn" style="top:20.5%;height:59%"></span><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+
+  <canvas id="cf"></canvas>
+</main>
+<script>
+/* ===== CONFIGURAÇÃO ===== */
+var LINKS={1:"https://chat.whatsapp.com/DybwBRGoUXmJlL7b3PTkMV?s=cl&p=i&iam=2",
+2:"https://chat.whatsapp.com/ER1pq9AcTVH1CPiHuv01CU?s=cl&p=i&iam=2",
+3:"https://chat.whatsapp.com/EDQgFS2lMU46WM74R2C6rH?s=cl&p=i&iam=2",
+4:"https://chat.whatsapp.com/Gj8YT22CKwPIr0HS4PxeRj?s=cl&p=i&iam=2",
+5:"https://chat.whatsapp.com/D1YCN5O164P2ALwRIVWBc2?s=cl&p=i&iam=2"};
+var NICHOS={1:"Ferramentas e Construção",2:"Fitness e Saúde",3:"Casa, Móveis e Decoração",4:"Bebês e Crianças",5:"Pet"};
+/* ======================== */
+var stage=document.getElementById("stage"),cv=document.getElementById("cf"),ctx=cv.getContext("2d");
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+/* confete */
+var COL=["#ffd60a","#ff3b30","#30d158","#0a84ff","#ff9f0a","#ffffff","#ff2d92"];
+var parts=[],raf=0;
+function burst(x,y,n,spread,power){
+  if(reduce)return;
+  for(var i=0;i<n;i++){
+    var a=(-90+(Math.random()-.5)*spread)*Math.PI/180,v=(power*.55+Math.random()*power*.6)*W/560;
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.16+Math.random()*.08,
+      w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,
+      c:COL[Math.random()*COL.length|0],life:0,max:90+Math.random()*60,sp:Math.random()<.2});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  parts=parts.filter(function(p){return p.life<p.max&&p.y<H+20});
+  parts.forEach(function(p){
+    p.life++;p.vy+=p.g;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.fillStyle=p.c;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    if(p.sp){ctx.beginPath();ctx.arc(0,0,p.w/2,0,6.28);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  });
+  ctx.globalAlpha=1;
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf)ctx.clearRect(0,0,W,H);
+}
+/* presente: balança, abre, solta confete */
+var busy=false;
+function giftOpen(){
+  if(busy)return;busy=true;
+  stage.classList.add("shake");
+  setTimeout(function(){
+    stage.classList.remove("shake");stage.classList.add("open");
+    var gx=W*.19,gy=H*.055;
+    burst(gx,gy,70,110,16);
+    setTimeout(function(){burst(gx,gy,50,150,13)},220);
+    setTimeout(function(){burst(W*.5,H*.2,40,200,10)},450);
+    try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  },reduce?0:520);
+  setTimeout(function(){stage.classList.remove("open");busy=false},3400);
+}
+document.getElementById("gift").addEventListener("click",giftOpen);
+setTimeout(giftOpen,700);
+setInterval(function(){if(!busy&&!document.hidden)giftOpen()},12000);
+/* cartões */
+var cards=[].slice.call(document.querySelectorAll(".card"));
+cards.forEach(function(a){a.href=LINKS[a.dataset.cat]});
+function sweepAll(){cards.forEach(function(c,i){setTimeout(function(){c.classList.remove("sweep");void c.offsetWidth;c.classList.add("sweep")},i*180)})}
+setTimeout(sweepAll,1500);setInterval(function(){if(!document.hidden)sweepAll()},6000);
+var going=false;
+cards.forEach(function(a){
+  a.addEventListener("pointerdown",function(e){
+    a.classList.add("press");
+    var r=a.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.1,d=document.createElement("i");
+    d.className="rip";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";
+    a.appendChild(d);setTimeout(function(){d.remove()},650);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(t){a.addEventListener(t,function(){a.classList.remove("press")})});
+  a.addEventListener("click",function(e){
+    e.preventDefault();if(going)return;going=true;
+    var c=a.dataset.cat,dest=LINKS[c];
+    try{fbq("track","Lead",{content_name:NICHOS[c],content_category:"grupo_whatsapp",origem:"pagina_5_grupos"})}catch(x){}
+    a.classList.add("go");
+    var r=a.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    burst(r.left-s.left+r.width*.84,r.top-s.top+r.height*.5,60,140,12);
+    setTimeout(function(){location.href=dest},600);
+    setTimeout(function(){going=false;a.classList.remove("go")},3500);
+  });
+});
+</script>
+</body>
+</html>
