@@ -215,9 +215,11 @@ cards.forEach(function(a){
 })();
 </script>
 <script>
-/* carrega a 2a arte só depois da 1a (libera a banda para a primeira) */
-addEventListener("load",function(){var a=document.getElementById("art2"),b=document.getElementById("btn2");
-a.src=a.getAttribute("data-src");b.style.backgroundImage="url(arte2.webp)";});
+/* 2a arte: começa a baixar 1,5 s depois da 1a aparecer (ou assim que a pessoa rolar/tocar) */
+(function(){var ok=0;function go(){if(ok)return;ok=1;var a=document.getElementById("art2"),b=document.getElementById("btn2");
+a.src=a.getAttribute("data-src");b.style.backgroundImage="url(arte2.webp)";}
+addEventListener("load",function(){setTimeout(go,1500)});
+addEventListener("scroll",go,{passive:true,once:true});addEventListener("touchstart",go,{passive:true,once:true});})();
 </script>
 </body>
 </html>
