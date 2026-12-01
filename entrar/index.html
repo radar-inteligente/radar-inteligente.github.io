@@ -4,50 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Radar Inteligente – Escolha seu grupo de ofertas</title>
-<meta name="description" content="Grupos grátis de ofertas e cupons no WhatsApp: Ferramentas, Fitness, Casa, Bebês e Pets. Sorteio todo sábado.">
+<meta name="description" content="Grupos grátis de ofertas e cupons no WhatsApp. Sorteio todo sábado em cada grupo.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0b0b0f">
-<link rel="preconnect" href="https://connect.facebook.net">
+<meta name="theme-color" content="#030603">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/apresentadora.webp">
 <style>
-:root{--bg:#0b0b0f;--card:#16161d;--line:#2a2a35;--txt:#fff;--mut:#b9b9c6;--gold:#ffc21a;--orange:#ff7a00;--green:#1fc443;--green2:#14a535;--red:#ff3b3b}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.w{max-width:520px;margin:0 auto;padding:18px 16px 40px}
-.logo{display:flex;align-items:center;justify-content:center;gap:10px;margin:4px 0 14px}
-.logo .r{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#1b3b20 0 30%,#0f2413 31% 100%);border:2px solid var(--green);position:relative;overflow:hidden}
-.logo .r:after{content:"";position:absolute;left:50%;top:50%;width:50%;height:2px;background:var(--green);transform-origin:0 50%;animation:sp 2.4s linear infinite}
-@keyframes sp{to{transform:rotate(360deg)}}
-.logo b{font-weight:900;font-style:italic;letter-spacing:.5px;font-size:22px;line-height:1}
-.logo b span{display:block;font-size:11px;letter-spacing:3px;color:var(--gold);font-style:normal}
-h1{font-size:27px;line-height:1.15;text-align:center;margin:6px 0 8px;font-weight:900}
-h1 em{font-style:normal;color:var(--gold)}
-.sub{text-align:center;color:var(--mut);font-size:14px;margin:0 0 14px}
-.sub i{font-style:normal;color:var(--green);font-weight:700}
-.sorteio{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3a2400,#1d1204);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;margin:0 0 16px;box-shadow:0 0 22px rgba(255,194,26,.18)}
-.sorteio .ic{font-size:30px;flex:none}
-.sorteio p{margin:0;font-size:14px;line-height:1.35}
-.sorteio strong{color:var(--gold);font-size:16px;display:block}
-.g{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--txt);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 12px 14px;margin:0 0 10px;transition:transform .08s}
-.g:active{transform:scale(.98)}
-.g .em{font-size:30px;width:46px;height:46px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#22222c}
-.g .t{flex:1;min-width:0}
-.g .t b{display:block;font-size:16px;line-height:1.2}
-.g .t small{color:var(--mut);font-size:12.5px}
-.g .bt{flex:none;background:linear-gradient(180deg,var(--green),var(--green2));color:#fff;font-weight:900;font-size:13px;border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:6px;box-shadow:0 4px 0 #0c7a25}
-.g .bt svg{width:16px;height:16px}
-.g.dest{border:2px solid var(--green);box-shadow:0 0 18px rgba(31,196,67,.3)}
-.todos{display:block;text-align:center;margin:4px 0 18px;font-size:13px;color:var(--mut)}
-h2{font-size:17px;margin:22px 0 10px;text-align:center}
-h2 span{color:var(--gold)}
-.ach{display:grid;gap:8px}
-.a{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.a .pc{flex:none;background:var(--red);color:#fff;font-weight:900;font-size:14px;border-radius:10px;padding:6px 7px;min-width:58px;text-align:center}
-.a .n{flex:1;font-size:13.5px;line-height:1.25}
-.a .n s{color:#8b8b98;font-size:12px}
-.a .n b{color:var(--gold)}
-.sl{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:18px 0 0;color:var(--mut);font-size:12.5px}
-.sl span:before{content:"✓ ";color:var(--green);font-weight:900}
-.ft{text-align:center;color:#6f6f7d;font-size:11px;margin-top:22px;line-height:1.5}
+:root{--bg:#030603;--gold:#ffc81e;--gold2:#ff9d00;--green:#22d24a;--green2:#0fa232;--txt:#fff;--mut:#c9c9c9}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--txt);font-family:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+/* ===== fundo: feixes neon ===== */
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bgfx i{position:absolute;width:160%;height:70px;left:-30%;filter:blur(18px);opacity:.55}
+.bgfx i:nth-child(1){top:-2%;background:linear-gradient(90deg,transparent,rgba(34,210,74,.55),transparent);transform:rotate(-32deg)}
+.bgfx i:nth-child(2){bottom:8%;background:linear-gradient(90deg,transparent,rgba(34,210,74,.45),transparent);transform:rotate(-32deg)}
+.bgfx i:nth-child(3){top:38%;height:180px;background:radial-gradient(closest-side,rgba(255,200,30,.16),transparent);transform:none;left:10%;width:80%}
+.w{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:10px 14px 34px}
+
+/* ===== topo ===== */
+.top{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:28px}
+.top small{font-style:italic;font-weight:800;font-size:12px;opacity:.9}
+.top img{height:62px;width:auto;mix-blend-mode:lighten}
+.ft img{mix-blend-mode:lighten}
+
+.hero{display:grid;grid-template-columns:41% 59%;align-items:end;margin-top:-10px}
+.hero .pic{position:relative;align-self:end;z-index:1}
+.hero .pic img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent),linear-gradient(90deg,#000 82%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 72%,transparent),linear-gradient(90deg,#000 82%,transparent);mask-composite:intersect;animation:float 5s ease-in-out infinite}
+.hero h1{position:relative;z-index:2}
+@keyframes float{50%{transform:translateY(-4px)}}
+.hero h1{font-weight:900;font-style:italic;line-height:1.02;font-size:clamp(25px,7.6vw,36px);letter-spacing:-.5px;padding:0 0 22px 6px;text-shadow:0 3px 0 rgba(0,0,0,.4)}
+.hero h1 .pill{display:inline-block;margin:6px 0 6px -6px;padding:4px 12px 6px;color:#121212;background:linear-gradient(180deg,#ffe066,var(--gold) 50%,var(--gold2));border-radius:12px;box-shadow:0 0 22px rgba(255,200,30,.55),inset 0 -3px 0 rgba(0,0,0,.18);transform:skew(-6deg)}
+.hero h1 .wa{display:inline-flex;vertical-align:middle;width:1.05em;height:1.05em;margin-left:4px;filter:drop-shadow(0 0 8px rgba(34,210,74,.8))}
+.hero h1 u{text-decoration:none;position:relative}
+.hero h1 u:after{content:"";position:absolute;left:0;right:10%;bottom:-8px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* ===== benefícios ===== */
+.ben{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:4px 0 14px;padding:10px 4px;border-radius:20px;border:1.5px solid rgba(255,200,30,.75);background:rgba(10,10,10,.75);box-shadow:0 0 18px rgba(255,200,30,.22),inset 0 0 18px rgba(255,200,30,.06)}
+.ben div{text-align:center;font-size:10.5px;font-weight:700;line-height:1.15;padding:0 2px;border-right:1px solid rgba(255,200,30,.35)}
+.ben div:last-child{border:0}
+.ben svg{display:block;width:24px;height:24px;margin:0 auto 4px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== cards de grupo ===== */
+.g{position:relative;display:flex;align-items:center;min-height:104px;margin:0 0 11px;border-radius:20px;overflow:hidden;background:linear-gradient(90deg,#0d0d0d,#060906);border:1.5px solid rgba(255,200,30,.85);box-shadow:0 0 14px rgba(255,200,30,.28),inset 0 0 22px rgba(34,210,74,.05);opacity:0;transform:translateY(14px);animation:in .5s ease-out forwards}
+.g:nth-child(1){animation-delay:.05s}.g:nth-child(2){animation-delay:.13s}.g:nth-child(3){animation-delay:.21s}.g:nth-child(4){animation-delay:.29s}.g:nth-child(5){animation-delay:.37s}
+@keyframes in{to{opacity:1;transform:none}}
+.g:active{transform:scale(.985)}
+.g .ph{position:absolute;left:0;top:0;bottom:0;width:38%;background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.g .tx{position:relative;margin-left:31%;flex:1;padding:10px 6px 10px 10px;border-left:3px solid var(--gold);min-width:0}
+.g .tx b{display:block;font-weight:900;font-style:italic;font-size:14.5px;line-height:1.1;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+.g .tx small{display:block;margin-top:3px;font-size:10.5px;line-height:1.25;color:var(--mut);text-shadow:0 1px 4px #000}
+.g.dest .tx{padding-top:20px}
+.g .bt>svg:last-child{display:none}
+.g .bt{position:relative;flex:none;margin-right:9px;display:flex;align-items:center;gap:5px;padding:10px 12px 10px 10px;border-radius:999px;font-weight:800;font-size:12.5px;letter-spacing:.2px;background:linear-gradient(180deg,#3cf064,var(--green) 45%,var(--green2));box-shadow:0 0 16px rgba(34,210,74,.65),inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.2);overflow:hidden}
+.g .bt svg{width:18px;height:18px;flex:none}
+.g .bt:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 2.8s ease-in-out infinite}
+.g:nth-child(2) .bt:after{animation-delay:.5s}.g:nth-child(3) .bt:after{animation-delay:1s}.g:nth-child(4) .bt:after{animation-delay:1.5s}.g:nth-child(5) .bt:after{animation-delay:2s}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+.g.dest{border-color:var(--green);box-shadow:0 0 24px rgba(34,210,74,.6)}
+.g.dest .bt{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 26px rgba(34,210,74,.9),inset 0 2px 0 rgba(255,255,255,.35)}}
+.g.dest:before{content:"⭐ RECOMENDADO PRA VOCÊ";position:absolute;z-index:2;top:0;left:31%;margin-left:3px;font-size:9px;font-weight:800;letter-spacing:.6px;padding:2px 8px;border-radius:0 0 8px 8px;background:var(--green);color:#03250c}
+
+/* ===== já saiu no grupo (letreiro) ===== */
+.tk{margin:4px 0 14px;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#0b0b0b}
+.tk p{font-size:11px;font-weight:800;letter-spacing:.6px;color:var(--gold);padding:7px 12px 0}
+.tk .rail{display:flex;width:max-content;animation:rail 26s linear infinite;padding:7px 0 9px}
+.tk span{white-space:nowrap;font-size:12.5px;padding:0 16px;border-right:1px solid #222}
+.tk span b{color:#ff4d4d}.tk span em{font-style:normal;font-weight:800;color:var(--gold)}
+@keyframes rail{to{transform:translateX(-50%)}}
+
+/* ===== sorteio ===== */
+.sor{position:relative;display:flex;align-items:center;gap:8px;padding:12px 14px 12px 6px;border-radius:22px;border:2px solid var(--gold);background:radial-gradient(120% 140% at 0% 50%,rgba(255,157,0,.28),rgba(10,8,0,.95) 60%);box-shadow:0 0 26px rgba(255,200,30,.4)}
+.sor img{width:108px;height:auto;flex:none;margin:-26px 0 -14px;filter:drop-shadow(0 0 16px rgba(255,140,0,.7));animation:gift 2.2s ease-in-out infinite}
+@keyframes gift{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(4deg) translateY(-6px)}}
+.sor h2{font-weight:900;font-style:italic;font-size:23px;line-height:1.05}
+.sor h2 span{color:var(--gold)}
+.sor p{font-size:12.5px;font-style:italic;line-height:1.3;margin-top:4px;color:#eee}
+
+.ft{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-size:11px;font-style:italic;font-weight:700;color:#bbb}
+.ft img{height:44px;width:auto}
+.nota{text-align:center;color:#666;font-size:10px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.g{opacity:1;transform:none}}
 </style>
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -57,37 +98,51 @@ fbq('track','PageView');
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1075209005573717&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
+<div class="bgfx"><i></i><i></i><i></i></div>
 <main class="w">
 
-  <div class="logo"><div class="r"></div><b>RADAR<span>INTELIGENTE</span></b></div>
+  <div class="top"><small>Empresa do Grupo:</small><img src="img/logo.webp" alt="Radar Inteligente" width="318" height="170"></div>
 
-  <h1>Escolha seu <em>grupo de ofertas</em> no WhatsApp</h1>
-  <p class="sub"><i>100% grátis</i> · ofertas e cupons todo dia · saia quando quiser</p>
+  <section class="hero">
+    <div class="pic"><img src="img/apresentadora.webp" alt="" width="300" height="432"></div>
+    <h1>Escolha seu<br><span class="pill">Grupo de Ofertas</span><br><u>no WhatsApp</u><svg class="wa" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#22d24a"/><path fill="#fff" d="M16 6.5a9.5 9.5 0 0 0-8.2 14.3L6.5 25.5l4.8-1.3A9.5 9.5 0 1 0 16 6.5zm0 17.3c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.8 7.8 0 1 1 16 23.8zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3c-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.2z"/></svg></h1>
+  </section>
 
-  <div class="sorteio">
-    <div class="ic">🎁</div>
-    <p><strong>Sorteio todo sábado!</strong>Cada grupo sorteia um produto do seu tema para os membros. Entre em mais grupos e tenha mais chances.</p>
+  <div class="ben">
+    <div><svg viewBox="0 0 24 24"><path d="M3 9V5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z"/><path d="M9 15l6-6M9.5 9.5h.01M14.5 14.5h.01"/></svg>Cupons todo dia</div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Ofertas exclusivas</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9S10 4 7.5 5.5 9 9 12 9zm0 0s2-5 4.5-3.5S15 9 12 9z"/></svg>Sorteios semanais</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 15.5c3 0 6 1.6 6 4.5"/></svg>100% grátis</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Saia quando quiser</div>
   </div>
 
   <div id="lista">
-    <a class="g" data-cat="1" href="#"><div class="em">🔧</div><div class="t"><b>Ferramentas e Construção</b><small>Furadeiras, parafusadeiras, kits</small></div><div class="bt">ENTRAR<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-    <a class="g" data-cat="3" href="#"><div class="em">🏠</div><div class="t"><b>Casa, Móveis e Decoração</b><small>Cozinha, organização, decoração</small></div><div class="bt">ENTRAR<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-    <a class="g" data-cat="5" href="#"><div class="em">🐶</div><div class="t"><b>Pets</b><small>Ração, petiscos, acessórios</small></div><div class="bt">ENTRAR<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-    <a class="g" data-cat="4" href="#"><div class="em">🧸</div><div class="t"><b>Bebês e Crianças</b><small>Fraldas, brinquedos, enxoval</small></div><div class="bt">ENTRAR<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-    <a class="g" data-cat="2" href="#"><div class="em">💪</div><div class="t"><b>Fitness e Saúde</b><small>Roupas fitness, suplementos, acessórios</small></div><div class="bt">ENTRAR<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div></a>
-  </div>
-  <span class="todos">Pode entrar em quantos quiser 😉</span>
-
-  <h2>Achados que <span>já saíram</span> no grupo</h2>
-  <div class="ach">
-    <div class="a"><div class="pc">-63%</div><div class="n">Martelete Perfurador Allmind 1200W<br><s>R$ 799,90</s> por <b>R$ 289,99</b></div></div>
-    <div class="a"><div class="pc">-76%</div><div class="n">Pistola de Pintura Vonder PPV90<br>por <b>R$ 25,90</b></div></div>
-    <div class="a"><div class="pc">-73%</div><div class="n">Pistola Finca Pino com Maleta<br>por <b>R$ 53,46</b></div></div>
+    <a class="g" data-cat="3" href="#"><div class="ph" style="background-image:url(img/casa.webp)"></div><div class="tx"><b>Casa, Móveis e Decoração</b><small>Cozinha, organização, decoração e muito mais.</small></div><div class="bt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6-1.6A12 12 0 1 0 16 4zm0 21.8c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 16 25.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4c-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.3-.3z"/></svg>ENTRAR<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></a>
+    <a class="g" data-cat="1" href="#"><div class="ph" style="background-image:url(img/ferramentas.webp)"></div><div class="tx"><b>Ferramentas e Construção</b><small>Furadeiras, kits, reforma e construção.</small></div><div class="bt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6-1.6A12 12 0 1 0 16 4zm0 21.8c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 16 25.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4c-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.3-.3z"/></svg>ENTRAR<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></a>
+    <a class="g" data-cat="5" href="#"><div class="ph" style="background-image:url(img/pets.webp)"></div><div class="tx"><b>Pets</b><small>Ração, petiscos, acessórios e bem-estar do seu pet.</small></div><div class="bt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6-1.6A12 12 0 1 0 16 4zm0 21.8c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 16 25.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4c-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.3-.3z"/></svg>ENTRAR<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></a>
+    <a class="g" data-cat="4" href="#"><div class="ph" style="background-image:url(img/bebes.webp)"></div><div class="tx"><b>Bebês e Crianças</b><small>Fraldas, brinquedos, roupas e muito mais.</small></div><div class="bt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6-1.6A12 12 0 1 0 16 4zm0 21.8c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 16 25.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4c-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.3-.3z"/></svg>ENTRAR<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></a>
+    <a class="g" data-cat="2" href="#"><div class="ph" style="background-image:url(img/fitness.webp)"></div><div class="tx"><b>Fitness e Saúde</b><small>Roupas fitness, suplementos e acessórios.</small></div><div class="bt"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 4a12 12 0 0 0-10.3 18.1L4 28l6-1.6A12 12 0 1 0 16 4zm0 21.8c-1.9 0-3.6-.5-5.1-1.4l-.4-.2-3.6 1 1-3.5-.2-.4A9.8 9.8 0 1 1 16 25.8zm5.4-7.3c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4c-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8 1 3.8.8.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4l-.3-.3z"/></svg>ENTRAR<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div></a>
   </div>
 
-  <div class="sl"><span>Grátis</span><span>Sem spam</span><span>Saia quando quiser</span></div>
+  <div class="tk">
+    <p>🔥 JÁ SAIU NOS GRUPOS</p>
+    <div class="rail" id="rail">
+      <span>Martelete Allmind 1200W <b>-63%</b> por <em>R$ 289,99</em></span>
+      <span>Pistola de Pintura Vonder <b>-76%</b> por <em>R$ 25,90</em></span>
+      <span>Pistola Finca Pino c/ Maleta <b>-73%</b> por <em>R$ 53,46</em></span>
+      <span>Nível Laser 5 Linhas Wesco <b>-72%</b> por <em>R$ 299,00</em></span>
+      <span>Serra Circular Wesco 750W <b>-72%</b> por <em>R$ 199,90</em></span>
+      <span>Máscara de Solda Automática <b>-63%</b> por <em>R$ 68,99</em></span>
+    </div>
+  </div>
 
-  <p class="ft">Radar Inteligente · Siga o Radar, compre melhor.<br>Preços e descontos mudam conforme a loja; as ofertas acima já foram enviadas nos grupos.</p>
+  <div class="sor">
+    <img src="img/presente.webp" alt="" width="220" height="190">
+    <div><h2>Sorteio <span>todo sábado!</span></h2><p>Cada grupo sorteia um produto do seu tema. Entre em mais grupos e tenha mais chances!</p></div>
+  </div>
+
+  <div class="ft">Empresa do Grupo: <img src="img/logo.webp" alt="Radar Inteligente" width="318" height="170"></div>
+  <p class="nota">Preços e descontos variam conforme a loja. Ofertas acima já foram enviadas nos grupos.</p>
 </main>
 
 <script>
@@ -104,13 +159,16 @@ var LINKS={
 var NICHOS={1:"Ferramentas",2:"Fitness",3:"Casa",4:"Bebes",5:"Pet"};
 /* ======================== */
 
-// Se o anúncio mandar ?g=1 (ou 2..5), esse grupo sobe para o topo e fica em destaque.
+// letreiro infinito: duplica os itens
+var rail=document.getElementById("rail"); rail.innerHTML+=rail.innerHTML;
+
+// ?g=1..5 coloca esse grupo no topo com destaque
 var q=new URLSearchParams(location.search), g=q.get("g"), lista=document.getElementById("lista");
 document.querySelectorAll(".g").forEach(function(a){
   a.href=LINKS[a.dataset.cat];
   if(g&&a.dataset.cat===g){a.classList.add("dest");lista.insertBefore(a,lista.firstChild)}
   a.addEventListener("click",function(){
-    // Mede só o CLIQUE no grupo (não é "Lead"). O Lead de verdade virá do robô quando a pessoa ENTRAR.
+    // mede o CLIQUE no grupo (o "Lead" de verdade virá do robô quando a pessoa ENTRAR)
     try{fbq("trackCustom","CliqueGrupo",{nicho:NICHOS[a.dataset.cat],origem:q.get("utm_content")||""})}catch(e){}
   });
 });
