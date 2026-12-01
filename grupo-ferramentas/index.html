@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grupo Ferramentas | Radar Inteligente – Ofertas de ferramentas no WhatsApp</title>
+<meta name="description" content="Entre no grupo grátis de ofertas de ferramentas no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000">
+<link rel="preload" as="image" href="arte.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#000;min-height:100%}
+body{display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh;background:#000;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.col{width:100%;max-width:560px;margin:0 auto;flex:none}
+.stage{position:relative;width:100%;aspect-ratio:1024/1536;container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* botão verde animado (cópia da região do botão na arte) */
+.btn{position:absolute;left:2.148%;width:95.703%;top:29.883%;height:10.482%;border-radius:7.9cqw;pointer-events:none;overflow:hidden;
+background-image:url(arte.webp);background-repeat:no-repeat;background-size:104.49% auto;background-position:50% 33.21%;
+animation:breathe 1.1s ease-in-out infinite,ring 1.1s ease-out infinite;will-change:transform,box-shadow,filter}
+.btn::after{content:"";position:absolute;top:-30%;bottom:-30%;width:22%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:shine 1.9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.03);filter:brightness(1.18) saturate(1.15)}}
+@keyframes ring{0%{box-shadow:0 0 1.2cqw rgba(60,255,120,.8),0 0 0 0 rgba(70,255,130,.8)}100%{box-shadow:0 0 1.2cqw rgba(60,255,120,.8),0 0 0 2cqw rgba(70,255,130,0)}}
+@keyframes shine{0%,30%{left:-60%}70%,100%{left:140%}}
+.btn.press{animation:none;transform:scale(.96);filter:brightness(.9)}
+/* área de toque */
+.cta{position:absolute;left:2.148%;width:95.703%;top:29.883%;height:10.482%;border-radius:7.9cqw;display:block;cursor:pointer;text-decoration:none;outline:none;overflow:hidden}
+.cta:focus-visible{box-shadow:0 0 0 .8cqw #ffd60a}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.75);color:#fff;font-weight:800;font-size:5cqw;display:none;align-items:center;justify-content:center;gap:2cqw;text-align:center}
+.cta.go .load{display:flex}
+.spin{width:5.5cqw;height:5.5cqw;border-radius:50%;border:.9cqw solid rgba(255,255,255,.3);border-top-color:#3cff78;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+canvas#cf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1075209005573717');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1075209005573717&ev=PageView&noscript=1" alt=""/></noscript>
+</head>
+<body>
+<div class="col">
+<main class="stage" id="stage">
+  <img class="art" src="arte.webp" width="1024" height="1536" alt="Ofertas de ferramentas: as melhores promoções de ferramentas da internet direto no seu WhatsApp. Até 70% off. Entrar no grupo. Radar Inteligente.">
+  <i class="btn" id="btn"></i>
+  <a class="cta" id="cta" href="https://chat.whatsapp.com/DybwBRGoUXmJlL7b3PTkMV?s=cl&p=i&iam=2" aria-label="Entrar no grupo de ofertas de ferramentas no WhatsApp"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <canvas id="cf"></canvas>
+</main>
+</div>
+<script>
+var DEST="https://chat.whatsapp.com/DybwBRGoUXmJlL7b3PTkMV?s=cl&p=i&iam=2";
+var stage=document.getElementById("stage"),cv=document.getElementById("cf"),ctx=cv.getContext("2d");
+var W=0,H=0,dpr=Math.min(window.devicePixelRatio||1,2);
+function size(){W=stage.clientWidth;H=stage.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener("resize",size);
+var COL=["#ffd60a","#ff3b30","#30d158","#0a84ff","#ff9f0a","#ffffff","#ff2d92"];
+var parts=[],raf=0;
+function burst(x,y,n,spread,power){
+  for(var i=0;i<n;i++){
+    var a=(-90+(Math.random()-.5)*spread)*Math.PI/180,v=(power*.55+Math.random()*power*.6)*W/560;
+    parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.16+Math.random()*.08,
+      w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6.28,vr:(Math.random()-.5)*.4,
+      c:COL[Math.random()*COL.length|0],life:0,max:90+Math.random()*60,sp:Math.random()<.2});
+  }
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  parts=parts.filter(function(p){return p.life<p.max&&p.y<H+20});
+  parts.forEach(function(p){
+    p.life++;p.vy+=p.g;p.vx*=.992;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    ctx.globalAlpha=Math.max(0,1-p.life/p.max);ctx.fillStyle=p.c;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+    if(p.sp){ctx.beginPath();ctx.arc(0,0,p.w/2,0,6.28);ctx.fill()}else ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+    ctx.restore();
+  });
+  ctx.globalAlpha=1;
+  raf=parts.length?requestAnimationFrame(tick):0;
+  if(!raf)ctx.clearRect(0,0,W,H);
+}
+(function(){
+  var a=document.getElementById("cta"),b=document.getElementById("btn"),going=false;
+  a.addEventListener("pointerdown",function(e){
+    b.classList.add("press");
+    var r=a.getBoundingClientRect(),s=Math.max(r.width,r.height)*1.1,d=document.createElement("i");
+    d.className="rip";d.style.cssText="width:"+s+"px;height:"+s+"px;left:"+(e.clientX-r.left-s/2)+"px;top:"+(e.clientY-r.top-s/2)+"px";
+    a.appendChild(d);setTimeout(function(){d.remove()},650);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(function(t){a.addEventListener(t,function(){b.classList.remove("press")})});
+  a.addEventListener("click",function(e){
+    e.preventDefault();if(going)return;going=true;
+    /* clique no botão = CliqueGrupo. O "Lead" fica reservado para quando a pessoa ENTRA de verdade (robô contador). */
+    try{fbq("trackCustom","CliqueGrupo",{nicho:"Ferramentas e Construção",content_category:"grupo_whatsapp",origem:"pagina_grupo_ferramentas"})}catch(x){}
+    a.classList.add("go");
+    var r=a.getBoundingClientRect(),s=stage.getBoundingClientRect();
+    burst(r.left-s.left+r.width*.5,r.top-s.top+r.height*.5,70,150,12);
+    try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}
+    setTimeout(function(){location.href=DEST},600);
+    setTimeout(function(){going=false;a.classList.remove("go")},3500);
+  });
+})();
+</script>
+</body>
+</html>
