@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Grupo Pets | Radar Inteligente – Ofertas pet no WhatsApp</title>
+<meta name="description" content="Entre grátis no grupo de ofertas pet no WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2f4ef">
+<link rel="preload" as="image" href="arte.webp">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:#f2f4ef;cursor:pointer;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.col{max-width:560px;margin:0 auto;padding-bottom:90px}
+.stage{position:relative;width:100%;aspect-ratio:1024/1536;container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none}
+.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tudo{position:absolute;inset:0;display:block}
+/* cópia do botão desenhado na arte, pulsando por cima dele */
+.btn{position:absolute;left:5.176%;width:89.746%;top:21.484%;height:7.161%;border-radius:5.4cqw;pointer-events:none;overflow:hidden;
+ background-image:url(arte.webp);background-repeat:no-repeat;background-size:111.43% auto;background-position:50.48% 23.14%;
+ animation:breathe 1.1s ease-in-out infinite,ring 1.1s ease-out infinite;will-change:transform,box-shadow,filter}
+.btn::after{content:"";position:absolute;top:-30%;bottom:-30%;width:22%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 1.9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.15) saturate(1.15)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,180,70,.75)}100%{box-shadow:0 0 0 2.4cqw rgba(37,180,70,0)}}
+@keyframes shine{0%,30%{left:-60%}70%,100%{left:140%}}
+.cta{position:absolute;left:5.176%;width:89.746%;top:21.484%;height:7.161%;border-radius:5.4cqw;display:block;z-index:2}
+.load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:4.6cqw;display:none;align-items:center;justify-content:center;gap:2cqw}
+.go .load{display:flex}
+.spin{width:5cqw;height:5cqw;border-radius:50%;border:.8cqw solid rgba(255,255,255,.3);border-top-color:#3cff78;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* botão fixo no rodapé */
+.fixo{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(242,244,239,0),rgba(242,244,239,.95) 35%);transform:translateY(120%);transition:transform .25s ease}
+.fixo.on{transform:none}
+.fixo a{position:relative;display:flex;align-items:center;justify-content:center;max-width:532px;margin:0 auto;min-height:58px;border-radius:999px;overflow:hidden;
+ background:linear-gradient(180deg,#2fbf5b,#13863a);color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 6px 0 #0b5e27;animation:breathe 1.1s ease-in-out infinite}
+.fixo a .load{font-size:16px}
+.fixo .spin{width:20px;height:20px;border-width:3px}
+.foot{padding:14px 16px;text-align:center;font-size:11px;line-height:1.5;color:#6b7466}
+</style>
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1075209005573717');fbq('track','PageView');
+</script>
+</head>
+<body>
+<div class="col">
+<main class="stage">
+  <img class="art" src="arte.webp" width="1024" height="1536" alt="Radar Inteligente Pets: grupo de ofertas de ração, areia e acessórios no WhatsApp. Entrar no grupo.">
+  <a class="tudo" data-b="arte" href="#" aria-label="Entrar no grupo de ofertas pet"></a>
+  <i class="btn"></i>
+  <a class="cta" data-b="topo" href="#" id="top" aria-label="Entrar no grupo de ofertas pet no WhatsApp"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+</main>
+<p class="foot">Radar Inteligente participa de programas de afiliados (Shopee e Mercado Livre) e pode receber comissão por compras feitas pelos links, sem custo extra para você. Preços e disponibilidade podem mudar a qualquer momento.</p>
+</div>
+<div class="fixo" id="fixo"><a data-b="fixo" href="#">ENTRAR NO GRUPO AGORA ⚡<span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a></div>
+<script>
+var DEST="https://chat.whatsapp.com/D1YCN5O164P2ALwRIVWBc2?s=cl&p=i&iam=2",going=false;
+document.querySelectorAll("a[data-b]").forEach(function(a){a.href=DEST});
+/* qualquer toque em qualquer lugar da tela leva para o grupo */
+document.addEventListener("click",function(e){
+  e.preventDefault();if(going)return;going=true;
+  var a=e.target.closest&&e.target.closest("a[data-b]"),onde=a?a.dataset.b:"pagina";
+  try{fbq("trackCustom","CliqueGrupo",{nicho:"Pet",content_category:"grupo_whatsapp",origem:"pagina_grupo_pet_arte",botao:onde})}catch(x){}
+  var alvo=(onde==="fixo")?a:document.getElementById("top");alvo.classList.add("go");
+  try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}
+  setTimeout(function(){location.href=DEST},450);
+  setTimeout(function(){going=false;alvo.classList.remove("go")},3500);
+});
+var fixo=document.getElementById("fixo");
+new IntersectionObserver(function(es){fixo.classList.toggle("on",!es[0].isIntersecting)}).observe(document.getElementById("top"));
+</script>
+</body>
+</html>
