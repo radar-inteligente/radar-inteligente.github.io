@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Grupo Pets | Radar Inteligente – Ofertas pet no WhatsApp</title>
-<meta name="description" content="Entre grátis no grupo de ofertas pet no WhatsApp.">
+<title>Grupo Pets | Radar Inteligente – Ofertas no WhatsApp</title>
+<meta name="description" content="Entre grátis no grupo de ofertas de Pet no WhatsApp.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f2f4ef">
 <link rel="preload" as="image" href="arte.webp">
@@ -15,27 +15,34 @@ html,body{background:#f2f4ef;cursor:pointer;min-height:100%;font-family:system-u
 .stage{position:relative;width:100%;aspect-ratio:1024/1536;container-type:inline-size;overflow:hidden;user-select:none;-webkit-user-select:none}
 .art{position:absolute;inset:0;width:100%;height:100%;display:block}
 .tudo{position:absolute;inset:0;display:block}
-/* cópia do botão desenhado na arte, pulsando por cima dele */
-.btn{position:absolute;left:5.176%;width:89.746%;top:21.484%;height:7.161%;border-radius:5.4cqw;pointer-events:none;overflow:hidden;
- background-image:url(arte.webp);background-repeat:no-repeat;background-size:111.43% auto;background-position:50.48% 23.14%;
- animation:breathe 1.1s ease-in-out infinite,ring 1.1s ease-out infinite;will-change:transform,box-shadow,filter}
-.btn::after{content:"";position:absolute;top:-30%;bottom:-30%;width:22%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 1.9s ease-in-out infinite}
-@keyframes breathe{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.04);filter:brightness(1.15) saturate(1.15)}}
-@keyframes ring{0%{box-shadow:0 0 0 0 rgba(37,180,70,.75)}100%{box-shadow:0 0 0 2.4cqw rgba(37,180,70,0)}}
-@keyframes shine{0%,30%{left:-60%}70%,100%{left:140%}}
-.cta{position:absolute;left:5.176%;width:89.746%;top:21.484%;height:7.161%;border-radius:5.4cqw;display:block;z-index:2}
+/* cópia do botão desenhado na arte, pulsando forte por cima dele */
+.btn{position:absolute;left:5.176%;width:89.844%;top:21.484%;height:7.227%;border-radius:5.42cqw;pointer-events:none;overflow:hidden;z-index:1;
+ background-image:url(arte.webp);background-repeat:no-repeat;background-size:111.30% auto;background-position:50.96% 23.16%;
+ animation:pulso .9s ease-in-out infinite,onda .9s ease-out infinite;will-change:transform,box-shadow,filter}
+.btn::after{content:"";position:absolute;top:-30%;bottom:-30%;width:24%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:brilho 1.5s ease-in-out infinite}
+@keyframes pulso{0%,100%{transform:scale(1);filter:brightness(1)}45%{transform:scale(1.09);filter:brightness(1.3) saturate(1.3)}}
+@keyframes onda{0%{box-shadow:0 0 2cqw rgba(60,255,120,.9),0 0 0 0 rgba(37,200,80,.85),0 0 0 0 rgba(37,200,80,.5)}
+ 100%{box-shadow:0 0 4cqw rgba(60,255,120,.6),0 0 0 3.2cqw rgba(37,200,80,0),0 0 0 6cqw rgba(37,200,80,0)}}
+@keyframes brilho{0%,25%{left:-60%}65%,100%{left:140%}}
+.cta{position:absolute;left:5.176%;width:89.844%;top:21.484%;height:7.227%;border-radius:5.42cqw;display:block;z-index:2}
 .load{position:absolute;inset:0;border-radius:inherit;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:4.6cqw;display:none;align-items:center;justify-content:center;gap:2cqw}
 .go .load{display:flex}
 .spin{width:5cqw;height:5cqw;border-radius:50%;border:.8cqw solid rgba(255,255,255,.3);border-top-color:#3cff78;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-/* botão fixo no rodapé */
+/* botões HTML (final da página e fixo no rodapé) */
+.verde{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto;min-height:62px;border-radius:999px;overflow:hidden;
+ background:linear-gradient(180deg,#34d064,#12873a);color:#fff;font-weight:900;font-size:20px;text-decoration:none;
+ box-shadow:0 6px 0 #0b5e27;animation:pulso .9s ease-in-out infinite,onda2 .9s ease-out infinite}
+.verde::after{content:"";position:absolute;top:-30%;bottom:-30%;width:24%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:brilho 1.5s ease-in-out infinite}
+.verde svg{width:28px;height:28px;flex:none}
+@keyframes onda2{0%{box-shadow:0 6px 0 #0b5e27,0 0 0 0 rgba(37,200,80,.8)}100%{box-shadow:0 6px 0 #0b5e27,0 0 0 16px rgba(37,200,80,0)}}
+.verde .load{font-size:16px}.verde .spin{width:20px;height:20px;border-width:3px}
+.fim{padding:22px 16px 4px}
+.fim .verde{width:100%;max-width:532px}
 .fixo{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
  background:linear-gradient(180deg,rgba(242,244,239,0),rgba(242,244,239,.95) 35%);transform:translateY(120%);transition:transform .25s ease}
 .fixo.on{transform:none}
-.fixo a{position:relative;display:flex;align-items:center;justify-content:center;max-width:532px;margin:0 auto;min-height:58px;border-radius:999px;overflow:hidden;
- background:linear-gradient(180deg,#2fbf5b,#13863a);color:#fff;font-weight:900;font-size:19px;text-decoration:none;box-shadow:0 6px 0 #0b5e27;animation:breathe 1.1s ease-in-out infinite}
-.fixo a .load{font-size:16px}
-.fixo .spin{width:20px;height:20px;border-width:3px}
+.fixo .verde{max-width:532px;min-height:58px;font-size:19px}
 .foot{padding:14px 16px;text-align:center;font-size:11px;line-height:1.5;color:#6b7466}
 </style>
 <script>
@@ -46,14 +53,17 @@ fbq('init','1075209005573717');fbq('track','PageView');
 <body>
 <div class="col">
 <main class="stage">
-  <img class="art" src="arte.webp" width="1024" height="1536" alt="Radar Inteligente Pets: grupo de ofertas de ração, areia e acessórios no WhatsApp. Entrar no grupo.">
-  <a class="tudo" data-b="arte" href="#" aria-label="Entrar no grupo de ofertas pet"></a>
+  <img class="art" src="arte.webp" width="1024" height="1536" alt="Radar Inteligente Pets: grupo de ofertas no WhatsApp. Entrar no grupo.">
+  <a class="tudo" data-b="arte" href="#" aria-label="Entrar no grupo de ofertas de Pet"></a>
   <i class="btn"></i>
-  <a class="cta" data-b="topo" href="#" id="top" aria-label="Entrar no grupo de ofertas pet no WhatsApp"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
+  <a class="cta" data-b="topo" href="#" id="top" aria-label="Entrar no grupo de ofertas de Pet no WhatsApp"><span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a>
 </main>
+<div class="fim" id="fimbox"><a class="verde" data-b="final" href="#" id="fim">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5l-.6-.4z"/></svg>
+  ENTRAR NO GRUPO GRÁTIS<span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a></div>
 <p class="foot">Radar Inteligente participa de programas de afiliados (Shopee e Mercado Livre) e pode receber comissão por compras feitas pelos links, sem custo extra para você. Preços e disponibilidade podem mudar a qualquer momento.</p>
 </div>
-<div class="fixo" id="fixo"><a data-b="fixo" href="#">ENTRAR NO GRUPO AGORA ⚡<span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a></div>
+<div class="fixo" id="fixo"><a class="verde" data-b="fixo" href="#">ENTRAR NO GRUPO AGORA ⚡<span class="load"><i class="spin"></i>Abrindo o WhatsApp…</span></a></div>
 <script>
 var DEST="https://chat.whatsapp.com/D1YCN5O164P2ALwRIVWBc2?s=cl&p=i&iam=2",going=false;
 document.querySelectorAll("a[data-b]").forEach(function(a){a.href=DEST});
@@ -62,13 +72,15 @@ document.addEventListener("click",function(e){
   e.preventDefault();if(going)return;going=true;
   var a=e.target.closest&&e.target.closest("a[data-b]"),onde=a?a.dataset.b:"pagina";
   try{fbq("trackCustom","CliqueGrupo",{nicho:"Pet",content_category:"grupo_whatsapp",origem:"pagina_grupo_pet_arte",botao:onde})}catch(x){}
-  var alvo=(onde==="fixo")?a:document.getElementById("top");alvo.classList.add("go");
+  var alvo=(onde==="fixo"||onde==="final")?a:document.getElementById("top");alvo.classList.add("go");
   try{navigator.vibrate&&navigator.vibrate(25)}catch(x){}
   setTimeout(function(){location.href=DEST},450);
   setTimeout(function(){going=false;alvo.classList.remove("go")},3500);
 });
-var fixo=document.getElementById("fixo");
-new IntersectionObserver(function(es){fixo.classList.toggle("on",!es[0].isIntersecting)}).observe(document.getElementById("top"));
+/* botão fixo só aparece quando nenhum outro botão está na tela */
+var fixo=document.getElementById("fixo"),vis={};
+var io=new IntersectionObserver(function(es){es.forEach(function(e){vis[e.target.id]=e.isIntersecting});fixo.classList.toggle("on",!vis.top&&!vis.fim)});
+io.observe(document.getElementById("top"));io.observe(document.getElementById("fim"));
 </script>
 </body>
 </html>
