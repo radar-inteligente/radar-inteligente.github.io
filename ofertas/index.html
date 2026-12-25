@@ -57,7 +57,7 @@ var INTERVALO=2500;
 document.querySelectorAll(".hit").forEach(function(a){a.href=LINKS[a.dataset.cat]});
 // Pixel Meta: evento Lead ao clicar em um grupo (nicho como parâmetro)
 var NICHOS={1:"Ferramentas e Construção",2:"Fitness e Saúde",3:"Casa, Móveis e Decoração",4:"Bebês e Crianças",5:"Pet"};
-document.querySelectorAll(".hit").forEach(function(a){a.addEventListener("click",function(){try{fbq("track","Lead",{content_name:NICHOS[a.dataset.cat],content_category:"grupo_whatsapp"})}catch(e){}})});
+document.querySelectorAll(".hit").forEach(function(a){a.addEventListener("click",function(){try{fbq("trackCustom","CliqueGrupo",{nicho:NICHOS[a.dataset.cat],content_category:"grupo_whatsapp",origem:"pagina_ofertas"})}catch(e){}})});
 function p(x){return String(x).padStart(2,"0")}
 var resta=INICIO;
 function mostraTempo(){document.getElementById("h").textContent=p(Math.floor(resta/3600));document.getElementById("m").textContent=p(Math.floor(resta%3600/60));document.getElementById("s").textContent=p(resta%60)}

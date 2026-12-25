@@ -108,7 +108,8 @@ var destino=document.getElementById('entrar').href;
 var indo=false;
 function ir(via){
   if(indo)return; indo=true;
-  try{fbq('track','Lead',{content_name:via});}catch(e){}
+  /* clique no botão = CliqueGrupo; "Lead" fica reservado para a ENTRADA real no grupo (robô) */
+  try{fbq('trackCustom','CliqueGrupo',{nicho:'Ferramentas e Construção',content_category:'grupo_whatsapp',origem:'pagina_raiz',via:via});}catch(e){}
   setTimeout(function(){window.location.href=destino;},350);
 }
 var ctas=document.querySelectorAll('a.cta');
